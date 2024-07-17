@@ -17,19 +17,19 @@ public class DiskCacheEntry {
         this.size = size
     }
 
-    public func getNmae(): String {
+    public func getName(): String {
         return name
     }
 
-    public func setNmae(name: String) {
+    public func setName(name: String) {
         this.name = name
     }
-   
-    public func setSize(size:Int64) {
+
+    public func setSize(size: Int64) {
         this.size = size
     }
 
-    public func getSize() {
+    public func getSize(): Int64 {
         return this.size
     }
 

@@ -24,8 +24,10 @@ public class LruDiskCache {
         this.maxSize = maxSize
         trimToSize()
         var tempPath: String = path
-        var sInstance = FileUtils.sInstance
-        sInstance.createFolder(tempPath, recursive: true)
+        var sInstance = FileUtils.getInstance()
+        if (!sInstance.existFolder(tempPath)) {
+            sInstance.createFolder(tempPath, recursive: true)
+        }
         if (!tempPath.endsWith("/")) {
             this.path = tempPath + FileUtils.SEPARATOR
         }
@@ -35,8 +37,12 @@ public class LruDiskCache {
         return this.path
     }
 
+    public func getCacheMap(): CustomMap<String, DiskCacheEntry> {
+        return this.cacheMap
+    }
+
     public func getSize(): Int64 {
-        return cacheMap.size()
+        return this.size
     }
 
     public func getMaxSize(): Int64 {
@@ -56,7 +62,7 @@ public class LruDiskCache {
         size = size + tempsize
         putCacheMap(key, tempsize)
         trimToSize()
-        FileUtils.sInstance.writeFile(path + key, context)
+        FileUtils.sInstance.writeNewFile(path + key, context)
     }
 
     public operator func [](key: String, context: String) {
@@ -77,7 +83,7 @@ public class LruDiskCache {
         return Array<UInt8>()
     }
 
-    public func contains(key: String) {
+    public func contains(key: String): Bool {
         if (cacheMap.hasKey(key)) {
             return true
         }
@@ -85,6 +91,16 @@ public class LruDiskCache {
             return true
         }
         return false
+    }
+
+    public func remove(key: String): Unit {
+        if (cacheMap.hasKey(key)) {
+            var tempPath: String = path + key
+            var tempsize = FileUtils.sInstance.getFileSize(tempPath)
+            FileUtils.sInstance.deleteFile(tempPath)
+            cacheMap.remove(key)
+            size = size - tempsize
+        }
     }
 
     public func setMaxSize(size: Int64) {
@@ -110,8 +126,7 @@ public class LruDiskCache {
             var tempPath = path + tempkey
             var sInstance = FileUtils.sInstance
             tempsize = sInstance.getFileSize(tempPath)
-            sInstance.deleteFile(tempPath)
-            if (size < 0) {
+            if (tempsize > 0) {
                 size = size - tempsize
             }
             sInstance.deleteFile(tempPath)

@@ -8,7 +8,7 @@ import std.sync.ReentrantMutex
 import std.collection.HashMap
 import std.collection.LinkedList
 
-public class MemoryCache {
+public class MemoryCache <: Cache {
     private var cache: HashMap<String, String>
     private var capacity: Int64
     private var mtx: ReentrantMutex
@@ -55,7 +55,7 @@ public class MemoryCache {
         }
     }
 
-    public func put(key: String, value: String) {
+    public func put(key: String, value: String): Unit {
         synchronized(mtx) {
             match (cache.get(key)) {
                 case Some(V) =>
@@ -79,7 +79,7 @@ public class MemoryCache {
         }
     }
 
-    public func clear() {
+    public func clear(): Unit {
         synchronized(mtx) {
             cache.clear()
             trackingQueue.clear()
