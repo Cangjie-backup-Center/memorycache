@@ -1,0 +1,121 @@
+/*
+ * @Copyright (c) Huawei Technologies Co., Ltd. 2024-2024. All rights reserved.
+ */
+
+package memorycache
+
+public class LruDiskCache {
+    public static let DEFAULT_MAX_SIZE: Int64 = 3 * 1024 * 1024
+
+    public static let DEFAULT_PATH: String = "./cache"
+
+    public static let DEFAULT_NAME: String = "LruDiskCache"
+
+    private var path: String = ""
+
+    private var size: Int64 = 0
+
+    private var maxSize: Int64 = 0
+
+    private var cacheMap: CustomMap<String, DiskCacheEntry> = CustomMap<String, DiskCacheEntry>()
+
+    public init(path!: String = DEFAULT_PATH + FileUtils.SEPARATOR + DEFAULT_NAME, maxSize!: Int64 = DEFAULT_MAX_SIZE) {
+        this.path = path
+        this.maxSize = maxSize
+        trimToSize()
+        var tempPath: String = path
+        var sInstance = FileUtils.sInstance
+        sInstance.createFolder(tempPath, recursive: true)
+        if (!tempPath.endsWith("/")) {
+            this.path = tempPath + FileUtils.SEPARATOR
+        }
+    }
+
+    public func getPath(): String {
+        return this.path
+    }
+
+    public func getSize(): Int64 {
+        return cacheMap.size()
+    }
+
+    public func getMaxSize(): Int64 {
+        return this.maxSize
+    }
+
+    public func set(key: String, context: String) {
+        var tempsize = context.size
+        size = size + tempsize
+        putCacheMap(key, tempsize)
+        trimToSize()
+        FileUtils.sInstance.writeNewFile(path + key, context)
+    }
+
+    public func set(key: String, context: Array<UInt8>) {
+        var tempsize = context.size
+        size = size + tempsize
+        putCacheMap(key, tempsize)
+        trimToSize()
+        FileUtils.sInstance.writeFile(path + key, context)
+    }
+
+    public operator func [](key: String, context: String) {
+        set(key, context)
+    }
+
+    public operator func [](key: String, context: Array<UInt8>) {
+        set(key, context)
+    }
+
+    public func get(key: String): Array<UInt8> {
+        var tempPath: String = path + key
+        if (FileUtils.sInstance.exists(tempPath)) {
+            var res = FileUtils.sInstance.readFile(path + key)
+            this.putCacheMap(key, res.size)
+            return res
+        }
+        return Array<UInt8>()
+    }
+
+    public func contains(key: String) {
+        if (cacheMap.hasKey(key)) {
+            return true
+        }
+        if (FileUtils.sInstance.exists(path + key)) {
+            return true
+        }
+        return false
+    }
+
+    public func setMaxSize(size: Int64) {
+        if (size < 0 || size > this.maxSize) {
+            throw MemoryCacheException("size must be greater than 0 and less than maxSize")
+        }
+        this.maxSize = size
+        trimToSize()
+    }
+
+    func putCacheMap(key: String, size: Int64) {
+        if (size > 0) {
+            cacheMap.put(key, DiskCacheEntry(key, size))
+        }
+        cacheMap.put(key, DiskCacheEntry(key))
+    }
+
+    func trimToSize() {
+        var tempkey = ""
+        var tempsize = 0
+        while (size > maxSize) {
+            tempkey = cacheMap.getFirstKey()
+            var tempPath = path + tempkey
+            var sInstance = FileUtils.sInstance
+            tempsize = sInstance.getFileSize(tempPath)
+            sInstance.deleteFile(tempPath)
+            if (size < 0) {
+                size = size - tempsize
+            }
+            sInstance.deleteFile(tempPath)
+            cacheMap.remove(tempkey)
+        }
+    }
+}
