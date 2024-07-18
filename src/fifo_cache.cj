@@ -30,7 +30,7 @@ public class FifoCache <: Cache {
         return capacity
     }
 
-    public func setcapacity(capacity: Int64) {
+    public func setCapacity(capacity: Int64) {
         this.capacity = capacity
         while (fn.load() > capacity) {
             var key = trackingQueue.dequeue()
@@ -39,7 +39,7 @@ public class FifoCache <: Cache {
         }
     }
 
-    public func clear() {
+    public func clear(): Unit {
         cache = ConcurrentHashMap<String, String>()
         trackingQueue = BlockingQueue<String>()
     }
@@ -50,18 +50,21 @@ public class FifoCache <: Cache {
 
     public func put(key: String, value: String) {
         match (cache.putIfAbsent(key, value)) {
-            case Some(v) => if (fn.fetchAdd(1) >= capacity) {
+            case None => if (fn.fetchAdd(1) >= capacity) {
                 cache.remove(trackingQueue.dequeue())
                 trackingQueue.enqueue(key)
             } else {
                 trackingQueue.enqueue(key)
             }
-            case None => ()
+            case Some(_) => ()
         }
     }
 
-    public func remove() {
-        cache.remove(trackingQueue.dequeue())
-        fn.fetchSub(1)
+    public func remove(): Option<String> {
+        var res = cache.remove(trackingQueue.dequeue())
+        if (res.isSome()) {
+            fn.fetchSub(1)
+        }
+        return res
     }
 }

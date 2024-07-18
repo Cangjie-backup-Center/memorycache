@@ -29,28 +29,6 @@ class FileUtils {
         }
     }
 
-    public func copyFile(src: String, dest: String) {
-        File.copy(src, dest, true)
-    }
-
-    public func clearFile(path: String) {
-        var file = File(path, OpenOption.CreateOrAppend)
-        file.flush()
-        return file
-    }
-
-    public func writeData(path: String, data: Array<UInt8>) {
-        var file = File(path, OpenOption.CreateOrAppend)
-        file.write(data)
-        file.close()
-    }
-
-    public func writeData(path: String, data: String) {
-        var file = File(path, OpenOption.CreateOrAppend)
-        file.write(data.toArray())
-        file.close()
-    }
-
     public func exists(path: String): Bool {
         return File.exists(path)
     }
@@ -70,7 +48,9 @@ class FileUtils {
     }
 
     public func getFileSize(path: String): Int64 {
-        var size = File(path, Create(false)).length
+        var file = File(path, OpenOption.Open(true, true))
+        var size = file.length
+        file.close()
         return size
     }
 

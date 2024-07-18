@@ -9,11 +9,11 @@ import std.collection.*
 public class CustomMap<K, V> where K <: Hashable & Equatable<K> {
     private var map: HashMap<K, V> = HashMap<K, V>()
 
-    public func getFirstKey() {
+    public func getFirstKey(): K {
         return this.map.keys().iterator().next().getOrThrow()
     }
 
-    public func hasKey(k: K) {
+    public func hasKey(k: K): Bool {
         return this.map.contains(k)
     }
 
@@ -31,7 +31,7 @@ public class CustomMap<K, V> where K <: Hashable & Equatable<K> {
         this.map.putAll(elements)
     }
 
-    public func get(key: K) {
+    public func get(key: K): ?V {
         this.map.get(key)
     }
 
@@ -46,7 +46,7 @@ public class CustomMap<K, V> where K <: Hashable & Equatable<K> {
         return false
     }
 
-    public func size() {
+    public func size(): Int64 {
         this.map.size
     }
 
@@ -54,7 +54,7 @@ public class CustomMap<K, V> where K <: Hashable & Equatable<K> {
         this.map.clear()
     }
 
-    public func keys() {
+    public func keys(): EquatableCollection<K> {
         this.map.keys()
     }
 }
