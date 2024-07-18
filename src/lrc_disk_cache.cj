@@ -25,8 +25,12 @@ public class LruDiskCache {
         trimToSize()
         var tempPath: String = path
         var sInstance = FileUtils.getInstance()
-        if (!sInstance.existFolder(tempPath)) {
-            sInstance.createFolder(tempPath, recursive: true)
+        try {
+            if (!sInstance.existFolder(tempPath)) {
+                sInstance.createFolder(tempPath, recursive: true)
+            }
+        } catch (e: Exception) {
+            throw MemoryCacheException("create cachefolder failed")
         }
         if (!tempPath.endsWith("/")) {
             this.path = tempPath + FileUtils.SEPARATOR
