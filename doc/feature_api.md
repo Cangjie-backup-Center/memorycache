@@ -4,12 +4,12 @@
 
 一个内存缓存库
 
-### 1 支持生成/解析一维条码
+### 1 支持缓存的读写操作
 
 场景：
-1. 在多种场合需要使用某些特定的数据生成一维码来作为唯一标识；
+1. 支持缓存的读写操作
 是否商用：是
-目标：提供生成或解析多种格式的一维码，支持的格式包括
+目标：支持缓存的读写操作
 
 #### 1.1 缓存读写
 
@@ -216,11 +216,7 @@ public class MemoryCache <: Cache {
     public func remove(key: String): Option<String>
 
 }
-```
 
-### 其他接口
-
-```cangjie
 public interface Cache {
     /*
      * 读取缓存值
