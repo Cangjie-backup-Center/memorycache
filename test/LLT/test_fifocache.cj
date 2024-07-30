@@ -1,17 +1,10 @@
-// EXEC: cjc %import-path %L %l %f
+// EXEC: cjc %import-path %L %l %f --test  
 // EXEC: ./main
 
 import std.unittest.*
 import std.unittest.testmacro.*
 import memorycache.*
 import std.collection.*
-
-main(): Int64 {
-    let tester = FifoCacheTest()
-    var test = tester.asTestSuite()
-    test.runTests()
-    0
-}
 
 @Test
 public class FifoCacheTest {

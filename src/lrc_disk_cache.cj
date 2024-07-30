@@ -4,6 +4,8 @@
 
 package memorycache
 
+import std.fs.*
+
 public class LruDiskCache {
     public static let DEFAULT_MAX_SIZE: Int64 = 3 * 1024 * 1024
 
@@ -21,7 +23,7 @@ public class LruDiskCache {
 
     public init(path!: String = DEFAULT_PATH + FileUtils.SEPARATOR + DEFAULT_NAME, maxSize!: Int64 = DEFAULT_MAX_SIZE) {
         this.path = path
-        this.maxSize = maxSize
+        setMaxSize(maxSize)
         trimToSize()
         var tempPath: String = path
         var sInstance = FileUtils.getInstance()
@@ -30,7 +32,7 @@ public class LruDiskCache {
                 sInstance.createFolder(tempPath, recursive: true)
             }
         } catch (e: Exception) {
-            throw MemoryCacheException("create cachefolder failed")
+            throw MemoryCacheException("create cache folder failed")
         }
         if (!tempPath.endsWith("/")) {
             this.path = tempPath + FileUtils.SEPARATOR
@@ -54,6 +56,12 @@ public class LruDiskCache {
     }
 
     public func set(key: String, context: String) {
+        if (key.isEmpty()) {
+            throw MemoryCacheException("empty key value")
+        }
+        if (context.size > this.maxSize) {
+            throw MemoryCacheException("context size is bigger than maxSize")
+        }
         var tempsize = context.size
         size = size + tempsize
         putCacheMap(key, tempsize)
@@ -62,6 +70,12 @@ public class LruDiskCache {
     }
 
     public func set(key: String, context: Array<UInt8>) {
+        if (key.isEmpty()) {
+            throw MemoryCacheException("empty key value")
+        }
+        if (context.size > this.maxSize) {
+            throw MemoryCacheException("context size is bigger than maxSize")
+        }
         var tempsize = context.size
         size = size + tempsize
         putCacheMap(key, tempsize)
@@ -108,8 +122,8 @@ public class LruDiskCache {
     }
 
     public func setMaxSize(size: Int64) {
-        if (size < 0 || size > this.maxSize) {
-            throw MemoryCacheException("size must be greater than 0 and less than maxSize")
+        if (size <= 0 || size > DEFAULT_MAX_SIZE) {
+            throw MemoryCacheException("size must be greater than 0 and less than DEFAULT_MAX_SIZE")
         }
         this.maxSize = size
         trimToSize()
@@ -118,8 +132,9 @@ public class LruDiskCache {
     func putCacheMap(key: String, size: Int64) {
         if (size > 0) {
             cacheMap.put(key, DiskCacheEntry(key, size))
+        } else {
+            cacheMap.put(key, DiskCacheEntry(key, size))
         }
-        cacheMap.put(key, DiskCacheEntry(key))
     }
 
     func trimToSize() {

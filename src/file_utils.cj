@@ -5,6 +5,7 @@
 package memorycache
 
 import std.fs.*
+import std.io.*
 
 class FileUtils {
     public static let SEPARATOR: String = "/"
@@ -73,12 +74,14 @@ class FileUtils {
 
     public func writeFile(path: String, data: Array<UInt8>) {
         var file = File(path, OpenOption.Open(true, true))
+        file.seek(SeekPosition.End(0))
         file.write(data)
         file.close()
     }
 
     public func writeFile(path: String, data: String) {
         var file = File(path, OpenOption.Open(true, true))
+        file.seek(SeekPosition.End(0))
         file.write(data.toArray())
         file.close()
     }

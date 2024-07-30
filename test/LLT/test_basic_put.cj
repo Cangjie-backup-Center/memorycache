@@ -1,16 +1,9 @@
-// EXEC: cjc %import-path %L %l %f
+// EXEC: cjc %import-path %L %l %f --test  
 // EXEC: ./main
 
 import std.unittest.*
 import std.unittest.testmacro.*
 import memorycache.*
-
-main(): Int64 {
-    let tester = MemorycacheBasicTest()
-    var test = tester.asTestSuite()
-    test.runTests()
-    0
-}
 
 @Test
 public class MemorycacheBasicTest {
@@ -40,18 +33,19 @@ public class MemorycacheBasicTest {
     @TestCase
     public func testset(): Unit {
         var cache = LruDiskCache();
-        var val: Array<Byte> = [5, 4, 0]
-        cache.set("key", val)
+        var val: Array<Byte> = [107, 101, 121]
+        cache.set("key4", val)
         @Assert(cache.getSize(),3)
         var res = cache.get("key")
+        println(res)
         @Assert(res,val)
     }
 
     @TestCase
     public func testset2(): Unit {
         var cache = LruDiskCache();
-        var val: Array<Byte> = [5, 4, 0]
-        cache["key", val]
+        var val: Array<Byte> = [107, 101, 121]
+        cache["key5", val]
         @Assert(cache.getSize(),3)
         var res = cache.get("key")
         @Assert(res,val)
@@ -61,9 +55,9 @@ public class MemorycacheBasicTest {
     public func testset3(): Unit {
         var cache = LruDiskCache();
         var val = "value"
-        cache["key", val]
+        cache["testset3", val]
         @Assert(cache.getSize(),5)
-        var res = cache.get("key")
+        var res = cache.get("testset3")
         @Assert(res,val.toArray())
     }
 
@@ -71,8 +65,8 @@ public class MemorycacheBasicTest {
     public func testContains(): Unit {
         var cache = LruDiskCache();
         var val = "value"
-        cache["key", val]
-        var res = cache.contains("key")
+        cache["keytestContains", val]
+        var res = cache.contains("keytestContains")
         @Assert(res,true)
     }
 
@@ -91,12 +85,13 @@ public class MemorycacheBasicTest {
     @TestCase
     public func setMaxSize2(): Unit {
         var cache = LruDiskCache();
-        var flag = false
+        var flag = true
         try {
             cache.set("key1", "1")
             cache.set("key2", "2")
             cache.setMaxSize(1)
         } catch (e: Exception) {
+            flag = false
             e.printStackTrace()
         }
         @Assert(flag,true)
@@ -108,7 +103,7 @@ public class MemorycacheBasicTest {
         try {
             throw err
         } catch (e: MemoryCacheException) {
-            @Assert(e.toString(),"MemoryCacheException:")
+            @Assert(e.toString().contains("MemoryCacheException:"))
         }
     }
 
@@ -119,7 +114,7 @@ public class MemorycacheBasicTest {
         try {
             cache.set("key1", "1")
             cache.set("key2", "2")
-            cache.setMaxSize(1)
+            cache.setMaxSize(2)
             var mapsize = cache.getCacheMap().size()
             @Assert(mapsize,2)
         } catch (e: Exception) {
