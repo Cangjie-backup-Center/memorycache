@@ -18,7 +18,7 @@
 
 - 🚀 支持基于的lru本地缓存读写和内存缓存
 
-## <img alt="" src="./doc/assets/readme-icon-framework.png" style="display: inline-block;" width=3%/> 架构
+## 架构
 
 
 ### 源码目录
@@ -44,10 +44,11 @@
 
 主要是核心类和成员函数说明,详情见 [API](./doc/feature_api.md)
 
-## <img alt="" src="./doc/assets/readme-icon-compile.png" style="display: inline-block;" width=3%/> 使用说明
+## 使用说明
 
 ### 编译（win/linux）
 
+在源码根目录执行：
 ```shell
 cjpm build
 ```
@@ -96,6 +97,6 @@ public class MemorycacheBasicTest {
 
 本项目基于 [MulanPSL-2.0](https://gitcode.com/Cangjie-TPC/memorycache/blob/develop/LICENSE) ，请自由的享受和参与开源。
 
-## <img alt="" src="./doc/assets/readme-icon-contribute.png" style="display: inline-block;" width=3%/> 参与贡献
+## 参与贡献
 
 欢迎给我们提交PR，欢迎给我们提交Issue，欢迎参与任何形式的贡献。

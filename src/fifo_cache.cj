@@ -16,6 +16,9 @@ public class FifoCache <: Cache {
     private var trackingQueue: BlockingQueue<String>
 
     public init(capacity: Int64) {
+        if (capacity < 1) {
+            throw MemoryCacheException("capacity must be greater than 0")
+        }
         this.capacity = capacity
         this.cache = ConcurrentHashMap<String, String>()
         this.fn = AtomicInt64(0)
@@ -31,6 +34,9 @@ public class FifoCache <: Cache {
     }
 
     public func setCapacity(capacity: Int64) {
+        if (capacity < 1) {
+            throw MemoryCacheException("capacity must be greater than 0")
+        }
         this.capacity = capacity
         while (fn.load() > capacity) {
             var key = trackingQueue.dequeue()
@@ -61,6 +67,9 @@ public class FifoCache <: Cache {
     }
 
     public func remove(): Option<String> {
+        if (fn.load() == 0) {
+            return None
+        }
         var res = cache.remove(trackingQueue.dequeue())
         if (res.isSome()) {
             fn.fetchSub(1)

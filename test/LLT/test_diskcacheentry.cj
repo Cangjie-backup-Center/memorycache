@@ -1,39 +1,39 @@
-// EXEC: cjc %import-path %L %l %f
+// EXEC: cjc %import-path %L %l %f --test  
 // EXEC: ./main
 
 import std.unittest.*
 import std.unittest.testmacro.*
 import memorycache.*
 
-main(): Int64 {
-    let tester = DiskentryTest()
-    var test = tester.asTestSuite()
-    test.runTests()
-    0
-}
-
 @Test
 public class DiskentryTest {
     @TestCase
     public func testNmae(): Unit {
-        var entry = DiskCacheEntry("test");
-        entry.setName("newname")
-        @Assert(entry.getName(),"newname")
+        var cache = LruDiskCache();
+        var flag = true
+        cache.set("test", "1")
+        var entry = cache.getCacheMap().get("test").getOrThrow()
+        @Assert(entry.getName(),"test")
         println("true")
     }
 
     @TestCase
     public func testSize(): Unit {
-        var entry = DiskCacheEntry("test");
-        entry.setSize(9)
+        var cache = LruDiskCache();
+        var flag = true
+        cache.set("test", "111111111")
+        var entry = cache.getCacheMap().get("test").getOrThrow()
         @Assert(entry.getSize(),9)
         println("true")
     }
 
     @TestCase
     public func testString(): Unit {
-        var entry = DiskCacheEntry("test");
-        @Assert(entry.toString(),"test - 0")
+        var cache = LruDiskCache();
+        var flag = true
+        cache.set("test", "111111111")
+        var entry = cache.getCacheMap().get("test").getOrThrow()
+        @Assert(entry.toString(),"test - 9")
         println("true")
     }
 }

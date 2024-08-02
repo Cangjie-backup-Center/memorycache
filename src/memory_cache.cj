@@ -15,6 +15,9 @@ public class MemoryCache <: Cache {
     private var trackingQueue: LinkedList<String>
 
     public init(capacity: Int64) {
+        if (capacity < 1) {
+            throw MemoryCacheException("capacity must be greater than 0")
+        }
         this.capacity = capacity
         this.cache = HashMap<String, String>()
         this.mtx = ReentrantMutex()
@@ -93,6 +96,9 @@ public class MemoryCache <: Cache {
     }
 
     public func setcapacity(capacity: Int64) {
+        if (capacity < 1) {
+            throw MemoryCacheException("capacity must be greater than 0")
+        }
         synchronized(mtx) {
             this.capacity = capacity
             while (cache.size > capacity) {

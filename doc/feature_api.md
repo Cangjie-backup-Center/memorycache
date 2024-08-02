@@ -27,14 +27,14 @@ public class LruDiskCache {
 
     /*
      * 默认构造，构造一个 LruDiskCache 缓存类
-     * 参数 path - 缓存路径，默认 DEFAULT_PATH + DEFAULT_NAME
-     * 参数 maxSize - 缓存最大容量，默认 DEFAULT_MAX_SIZE
+     * 参数 path - 缓存路径，默认 ./cache/LruDiskCache, path 为非法目录路径时，抛 MemoryCacheException
+     * 参数 maxSize - 缓存最大容量，默认 DEFAULT_MAX_SIZE, 如果大于 DEFAULT_MAX_SIZE 或者小于1 则抛 MemoryCacheException
      */
     public init(path!: String = DEFAULT_PATH + FileUtils.SEPARATOR + DEFAULT_NAME, maxSize!: Int64 = DEFAULT_MAX_SIZE)
 
     /*
-     * 获取缓存路径
-     * 返回值 String - 缓存路径
+     * 获取缓存目录路径
+     * 返回值 String - 缓存目录路径
      */
     public func getPath(): String
 
@@ -57,7 +57,7 @@ public class LruDiskCache {
     public func getMaxSize(): Int64
 
     /*
-     * 设置缓存最大容量, 如果大于 DEFAULT_MAX_SIZE 或者小于0 则抛 MemoryCacheException
+     * 设置缓存最大容量, 如果大于 DEFAULT_MAX_SIZE 或者小于1 则抛 MemoryCacheException
      * 参数 size - 缓存最大容量
      */
     public func setMaxSize(size: Int64)
@@ -115,7 +115,7 @@ public class LruDiskCache {
 public class FifoCache <: Cache {
     /*
      * 默认构造，构造一个 FifoCache 缓存类
-     * 参数 capacity - 缓存容量
+     * 参数 capacity - 缓存容量, 小于1抛 MemoryCacheException
      */
     public init(capacity: Int64)
 
@@ -134,7 +134,7 @@ public class FifoCache <: Cache {
 
     /*
      * 设置缓存容量
-     * 返回值 capacity - 缓存容量
+     * 返回值 capacity - 缓存容量, 容量小于1时抛 MemoryCacheException
      */
     public func setCapacity(capacity: Int64)
 
@@ -167,7 +167,7 @@ public class FifoCache <: Cache {
 public class MemoryCache <: Cache {
     /*
      * 默认构造，构造一个 MemoryCache 缓存类
-     * 参数 capacity - 缓存容量
+     * 参数 capacity - 缓存容量, 小于1抛 MemoryCacheException
      */
     public init(capacity: Int64)
 
@@ -186,7 +186,7 @@ public class MemoryCache <: Cache {
 
     /*
      * 设置缓存容量
-     * 返回值 capacity - 缓存容量
+     * 返回值 capacity - 缓存容量，容量小于1时抛 MemoryCacheException
      */
     public func setcapacity(capacity: Int64)
 
@@ -235,7 +235,7 @@ public interface Cache {
 
 public class CustomMap<K, V> where K <: Hashable & Equatable<K> {
     /*
-     * 获取第一个键值
+     * 获取第一个键值, CustomMap 为空时抛 NoneValueException
      * 返回值 k - 键值
      */
     public func getFirstKey()： k
@@ -248,27 +248,13 @@ public class CustomMap<K, V> where K <: Hashable & Equatable<K> {
     public func hasKey(k: K)：Bool
 
     /*
-     * 判断键值是否存在
-     * 参数 k - 键值
-     * 返回值 Bool - 是否存在
+     * 执行自定义函数，对每一对键值对进行自定义操作
+     * 参数 fn: (K, V) -> Unit - 自定义函数
      */
     public func each(fn: (K, V) -> Unit)
 
     /*
-     * 保存键值对
-     * 参数 k - 键
-     * 参数 V - 值
-     */
-    public func put(key: K, value: V)
-
-    /*
-     * 保存来自 HashMap 的所有键值对
-     * 参数 elements - HashMap<K, V>
-     */
-    public func putAll(elements: HashMap<K, V>) 
-
-    /*
-     * 获取指定键值
+     * 根据缓存的key值获取对应的缓存内容
      * 参数 key - 键
      * 返回值 ?V - 值
      */
@@ -326,35 +312,10 @@ public class MemoryCacheException <: Exception {
 
 public class DiskCacheEntry {
     /*
-     * 构造
-     * 参数 name - name 值
-     */
-    public init(name: String)
-
-    /*
-     * 构造
-     * 参数 name - name 值
-     * 参数 size - size 值
-     */
-    public init(name: String, size: Int64)
-
-    /*
      * 获取 name 值
      * 返回值 String - name 值
      */
     public func getName(): String
-
-    /*
-     * 设置 name 值
-     * 参数 name -  name 值
-     */
-    public func setName(name: String)
-
-    /*
-     * 设置 size 值
-     * 参数 size - size 值
-     */
-    public func setSize(size:Int64)
 
     /*
      * 获取 size 值
