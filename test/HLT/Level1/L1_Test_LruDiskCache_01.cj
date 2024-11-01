@@ -4,6 +4,8 @@
 import std.math.*
 import std.fs.*
 import memorycache.*
+import std.fs
+import std.io.readToEnd
 @Test
 public class TestLruDiskCache{
     @TestCase
@@ -95,7 +97,7 @@ public class TestLruDiskCache{
     }
     @TestCase
     func L1_Test_LruDiskCache_getPath_02(): Unit {
-        @Assert(File.exists("./shanxi"),false)
+        @Assert(fs.exists("./shanxi"),false)
         var ldc= LruDiskCache(path:"./shanxi")
         var path=ldc.getPath()
         var expPath="./shanxi/"
@@ -148,9 +150,9 @@ public class TestLruDiskCache{
         var ldc= LruDiskCache()
         ldc.setMaxSize(5)
         ldc["LruDiskCache-operator01-08","3123"]
-        @Assert(File.exists(Path("./cache/LruDiskCache/LruDiskCache-operator01-08")),true)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-operator01-08")),true)
         var f=File("./cache/LruDiskCache/LruDiskCache-operator01-08",OpenOption.Open(true,true))
-        @Assert(f.readToEnd(),"3123".toArray())
+        @Assert(readToEnd(f),"3123".toArray())
     }
     @TestCase
     func L1_Test_LruDiskCache_operator01_05(): Unit {
@@ -189,9 +191,9 @@ public class TestLruDiskCache{
         var re=ldc.get("LruDiskCache-operator01-11")
         var exp_re="312331".toArray()
         @Assert(re,exp_re)
-        @Assert(File.exists(Path("./cache/LruDiskCache/LruDiskCache-operator01-11")),true)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-operator01-11")),true)
         var f=File("./cache/LruDiskCache/LruDiskCache-operator01-11",OpenOption.Open(true,true))
-        @Assert(f.readToEnd(),exp_re)
+        @Assert(readToEnd(f),exp_re)
     }
     @TestCase
     func L1_Test_LruDiskCache_operator02_02(): Unit {
@@ -207,9 +209,9 @@ public class TestLruDiskCache{
         var ldc= LruDiskCache()
         ldc.setMaxSize(5)
         ldc["LruDiskCache-operator02-08","3123".toArray()]
-        @Assert(File.exists(Path("./cache/LruDiskCache/LruDiskCache-operator02-08")),true)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-operator02-08")),true)
         var f=File("./cache/LruDiskCache/LruDiskCache-operator02-08",OpenOption.Open(true,true))
-        @Assert(f.readToEnd(),"3123".toArray())
+        @Assert(readToEnd(f),"3123".toArray())
     }
     @TestCase
     func L1_Test_LruDiskCache_operator02_05(): Unit {
@@ -248,9 +250,9 @@ public class TestLruDiskCache{
         var re=ldc.get("LruDiskCache-operator02-11")
         var exp_re="312331".toArray()
         @Assert(re,exp_re)
-        @Assert(File.exists(Path("./cache/LruDiskCache/LruDiskCache-operator02-11")),true)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-operator02-11")),true)
         var f=File("./cache/LruDiskCache/LruDiskCache-operator02-11",OpenOption.Open(true,true))
-        @Assert(f.readToEnd(),exp_re)
+        @Assert(readToEnd(f),exp_re)
     }
     @TestCase
     func L1_Test_LruDiskCache_remove_01(): Unit {
@@ -263,11 +265,11 @@ public class TestLruDiskCache{
     func L1_Test_LruDiskCache_remove_02(): Unit {
         var ldc= LruDiskCache()
         ldc.set("LruDiskCache-remove-01","3123")
-        @Assert(File.exists(Path("./cache/LruDiskCache/LruDiskCache-remove-01")),true)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-remove-01")),true)
         var f=File("./cache/LruDiskCache/LruDiskCache-remove-01",OpenOption.Open(true,true))
-        @Assert(f.readToEnd(),"3123".toArray())
+        @Assert(readToEnd(f),"3123".toArray())
         ldc.remove("LruDiskCache-remove-01")
-        @Assert(File.exists(Path("./cache/LruDiskCache/LruDiskCache-remove-01")),false)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-remove-01")),false)
         var re=ldc.get("key-remove-01")
         @Assert(re,"".toArray())
     }
@@ -292,9 +294,9 @@ public class TestLruDiskCache{
         var ldc= LruDiskCache()
         ldc.setMaxSize(5)
         ldc.set("LruDiskCache-set01-08","3123")
-        @Assert(File.exists(Path("./cache/LruDiskCache/LruDiskCache-set01-08")),true)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-set01-08")),true)
         var f=File("./cache/LruDiskCache/LruDiskCache-set01-08",OpenOption.Open(true,true))
-        @Assert(f.readToEnd(),"3123".toArray())
+        @Assert(readToEnd(f),"3123".toArray())
     }
     @TestCase
     func L1_Test_LruDiskCache_set01_05(): Unit {
@@ -332,9 +334,9 @@ public class TestLruDiskCache{
         var re=ldc.get("LruDiskCache-set01-11")
         var exp_re="312331".toArray()
         @Assert(re,exp_re)
-        @Assert(File.exists(Path("./cache/LruDiskCache/LruDiskCache-set01-11")),true)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-set01-11")),true)
         var f=File("./cache/LruDiskCache/LruDiskCache-set01-11",OpenOption.Open(true,true))
-        @Assert(f.readToEnd(),exp_re)
+        @Assert(readToEnd(f),exp_re)
     }
     @TestCase
     func L1_Test_LruDiskCache_set02_02(): Unit {
@@ -350,9 +352,9 @@ public class TestLruDiskCache{
         var ldc= LruDiskCache()
         ldc.setMaxSize(5)
         ldc.set("LruDiskCache-set02-08","3123".toArray())
-        @Assert(File.exists(Path("./cache/LruDiskCache/LruDiskCache-set02-08")),true)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-set02-08")),true)
         var f=File("./cache/LruDiskCache/LruDiskCache-set02-08",OpenOption.Open(true,true))
-        @Assert(f.readToEnd(),"3123".toArray())
+        @Assert(readToEnd(f),"3123".toArray())
     }
     @TestCase
     func L1_Test_LruDiskCache_set02_05(): Unit {
@@ -390,9 +392,9 @@ public class TestLruDiskCache{
         var re=ldc.get("LruDiskCache-set02-11")
         var exp_re="312331".toArray()
         @Assert(re,exp_re)
-        @Assert(File.exists(Path("./cache/LruDiskCache/LruDiskCache-set02-11")),true)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-set02-11")),true)
         var f=File("./cache/LruDiskCache/LruDiskCache-set02-11",OpenOption.Open(true,true))
-        @Assert(f.readToEnd(),exp_re)
+        @Assert(readToEnd(f),exp_re)
     }
     @TestCase
     func L1_Test_LruDiskCache_setMaxSize_04(): Unit {

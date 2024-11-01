@@ -6,6 +6,8 @@ package memorycache
 
 import std.fs.*
 import std.io.*
+import std.posix
+import std.fs
 
 class FileUtils {
     public static let SEPARATOR: String = "/"
@@ -23,15 +25,15 @@ class FileUtils {
     }
 
     public func deleteFile(path: String) {
-        if (File.exists(path)) {
-            File.delete(path)
+        if (fs.exists(path)) {
+            fs.remove(path)
         } else {
             throw MemoryCacheException("File not found")
         }
     }
 
     public func exists(path: String): Bool {
-        return File.exists(path)
+        return fs.exists(path)
     }
 
     public func writeNewFile(path: String, data: String) {
@@ -56,20 +58,23 @@ class FileUtils {
     }
 
     public func readFile(path: String): Array<UInt8> {
+        if (posix.isDir(path)) {
+            return Array<UInt8>()
+        }
         var file = File(path, OpenOption.Open(true, true))
-        var arr = file.readToEnd()
+        var arr = readToEnd(file)
         file.close()
         return arr
     }
 
     public func createFolder(path: String, recursive!: Bool) {
-        if (!Directory.exists(path)) {
+        if (!exists(path)) {
             Directory.create(path, recursive: recursive)
         }
     }
 
     public func existFolder(path: String): Bool {
-        Directory.exists(path)
+        exists(path)
     }
 
     public func writeFile(path: String, data: Array<UInt8>) {
