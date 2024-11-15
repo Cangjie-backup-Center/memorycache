@@ -5,6 +5,7 @@
 package memorycache
 
 import std.fs.*
+import std.posix
 
 public class LruDiskCache {
     public static let DEFAULT_MAX_SIZE: Int64 = 3 * 1024 * 1024
@@ -106,6 +107,9 @@ public class LruDiskCache {
             return true
         }
         if (FileUtils.sInstance.exists(path + key)) {
+            if (posix.isDir(path)) {
+                return false
+            }
             return true
         }
         return false
