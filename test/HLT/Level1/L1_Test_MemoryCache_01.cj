@@ -20,7 +20,7 @@ public class TestMemoryCache{
     @TestCase
     func L1_Test_MemoryCache_setcapacity_03(): Unit {
         var mc= MemoryCache(56)
-        mc.setcapacity(Int64.Max)
+        mc.setCapacity(Int64.Max)
         @Assert(mc.getCapacity(),Int64.Max)
     }
     @TestCase

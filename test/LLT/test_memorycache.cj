@@ -12,7 +12,7 @@ public class MmemorycacheTest {
         var entry = MemoryCache(10)
         var size = entry.getCapacity()
         @Assert(size,10)
-         entry.setcapacity(5)
+         entry.setCapacity(5)
          size = entry.getCapacity()
         @Assert(size,5)
         println("true")
