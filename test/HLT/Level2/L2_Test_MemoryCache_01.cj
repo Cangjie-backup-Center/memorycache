@@ -36,7 +36,7 @@ public class TestMemoryCache{
         var mc= MemoryCache(56)
         var flag=0
         try{
-            mc.setcapacity(0)
+            mc.setCapacity(0)
         }catch(e:MemoryCacheException){
             if(e.toString().contains("capacity must be greater than 0")){
                 flag=1
@@ -49,7 +49,7 @@ public class TestMemoryCache{
         var mc= MemoryCache(56)
         var flag=0
         try{
-            mc.setcapacity(Int64.Min)
+            mc.setCapacity(Int64.Min)
         }catch(e:MemoryCacheException){
             if(e.toString().contains("capacity must be greater than 0")){
                 flag=1

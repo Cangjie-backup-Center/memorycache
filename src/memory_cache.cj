@@ -95,7 +95,7 @@ public class MemoryCache <: Cache {
         }
     }
 
-    public func setcapacity(capacity: Int64) {
+    public func setCapacity(capacity: Int64) {
         if (capacity < 1) {
             throw MemoryCacheException("capacity must be greater than 0")
         }
