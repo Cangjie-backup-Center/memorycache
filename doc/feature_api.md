@@ -134,7 +134,7 @@ public class FifoCache <: Cache {
 
     /*
      * 设置缓存容量
-     * 返回值 capacity - 缓存容量, 容量小于1时抛 MemoryCacheException
+     * 参数 capacity - 缓存容量, 容量小于1时抛 MemoryCacheException
      */
     public func setCapacity(capacity: Int64)
 
