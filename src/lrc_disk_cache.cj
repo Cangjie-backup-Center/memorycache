@@ -62,6 +62,9 @@ public class LruDiskCache {
         if (context.size > this.maxSize) {
             throw MemoryCacheException("context size is bigger than maxSize")
         }
+        if (context.isEmpty()) {
+            throw MemoryCacheException("empty context value")
+        }
         var tempsize = context.size
         size = size + tempsize
         putCacheMap(key, tempsize)
@@ -75,6 +78,9 @@ public class LruDiskCache {
         }
         if (context.size > this.maxSize) {
             throw MemoryCacheException("context size is bigger than maxSize")
+        }
+        if (context.isEmpty()) {
+            throw MemoryCacheException("empty context value")
         }
         var tempsize = context.size
         size = size + tempsize

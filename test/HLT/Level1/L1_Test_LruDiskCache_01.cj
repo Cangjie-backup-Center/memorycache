@@ -40,9 +40,17 @@ public class TestLruDiskCache{
     @TestCase
     func L1_Test_LruDiskCache_contains_04(): Unit {
         var ldc= LruDiskCache()
-        ldc.set("key-contains-03","")
-        var re=ldc.contains("key-contains-03")
-        @Assert(re,true)
+        var flag=0
+        try {
+            ldc.set("key-contains-03","")
+            var re=ldc.contains("key-contains-03")
+            @Assert(re,true)
+        }catch(e:MemoryCacheException){
+            if(e.toString().contains("empty context value")){
+                flag=1
+            }
+        }
+        @Assert(flag,1)
     }
     @TestCase
     func L1_Test_LruDiskCache_get_01(): Unit {
@@ -66,9 +74,17 @@ public class TestLruDiskCache{
     @TestCase
     func L1_Test_LruDiskCache_get_04(): Unit {
         var ldc= LruDiskCache()
-        ldc.set("key-get-03","")
-        var re=ldc.get("key-get-03")
-        @Assert(re,"".toArray())
+        var flag=0
+        try {
+            ldc.set("key-get-03","")
+            var re=ldc.get("key-get-03")
+            @Assert(re,"".toArray())
+        }catch(e:MemoryCacheException){
+            if(e.toString().contains("empty context value")){
+                flag=1
+            }
+        }
+        @Assert(flag,1)
     }
     @TestCase
     func L1_Test_LruDiskCache_getCacheMap_01(): Unit {
@@ -130,17 +146,34 @@ public class TestLruDiskCache{
     @TestCase
     func L1_Test_LruDiskCache_getSize_04(): Unit {
         var ldc= LruDiskCache()
-        ldc.set("key-get-03","")
-        var re=ldc.getSize()
-        @Assert(re,0)
+        var flag=0
+        try {
+            ldc.set("key-get-03","")
+            var re=ldc.getSize()
+            @Assert(re,0)
+        }catch(e:MemoryCacheException){
+            if(e.toString().contains("empty context value")){
+                flag=1
+            }
+        }
+        @Assert(flag,1)
     }
     @TestCase
     func L1_Test_LruDiskCache_operator01_02(): Unit {
         var ldc= LruDiskCache()
-        ldc["LruDiskCache-operator01-01",""]
-        var re=ldc.get("LruDiskCache-operator01-01")
-        var exp_re="".toArray()
-        @Assert(re,exp_re)
+        var flag=0
+        try {
+            ldc["LruDiskCache-operator01-01",""]
+            var re=ldc.get("LruDiskCache-operator01-01")
+            var exp_re="".toArray()
+            @Assert(re,exp_re)
+            @Assert(re,"".toArray())
+        }catch(e:MemoryCacheException){
+            if(e.toString().contains("empty context value")){
+                flag=1
+            }
+        }
+        @Assert(flag,1)
     }
 
     @TestCase
@@ -196,10 +229,18 @@ public class TestLruDiskCache{
     @TestCase
     func L1_Test_LruDiskCache_operator02_02(): Unit {
         var ldc= LruDiskCache()
-        ldc["LruDiskCache-operator02-01","".toArray()]
-        var re=ldc.get("LruDiskCache-operator02-01")
-        var exp_re="".toArray()
-        @Assert(re,exp_re)
+        var flag=0
+        try {
+            ldc["LruDiskCache-operator02-01","".toArray()]
+            var re=ldc.get("LruDiskCache-operator02-01")
+            var exp_re="".toArray()
+            @Assert(re,exp_re)
+        }catch(e:MemoryCacheException){
+            if(e.toString().contains("empty context value")){
+                flag=1
+            }
+        }
+        @Assert(flag,1)
     }
 
     @TestCase
@@ -281,10 +322,18 @@ public class TestLruDiskCache{
     @TestCase
     func L1_Test_LruDiskCache_set01_02(): Unit {
         var ldc= LruDiskCache()
-        ldc["LruDiskCache-set01-01",""]
-        var re=ldc.get("LruDiskCache-set01-01")
-        var exp_re="".toArray()
-        @Assert(re,exp_re)
+        var flag=0
+        try {
+            ldc["LruDiskCache-set01-01",""]
+            var re=ldc.get("LruDiskCache-set01-01")
+            var exp_re="".toArray()
+            @Assert(re,exp_re)
+        }catch(e:MemoryCacheException){
+            if(e.toString().contains("empty context value")){
+                flag=1
+            }
+        }
+        @Assert(flag,1)
     }
 
     @TestCase
@@ -339,10 +388,18 @@ public class TestLruDiskCache{
     @TestCase
     func L1_Test_LruDiskCache_set02_02(): Unit {
         var ldc= LruDiskCache()
-        ldc["LruDiskCache-set02-01","".toArray()]
-        var re=ldc.get("LruDiskCache-set02-01")
-        var exp_re="".toArray()
-        @Assert(re,exp_re)
+        var flag=0
+        try {
+            ldc["LruDiskCache-set02-01","".toArray()]
+            var re=ldc.get("LruDiskCache-set02-01")
+            var exp_re="".toArray()
+            @Assert(re,exp_re)
+        }catch(e:MemoryCacheException){
+            if(e.toString().contains("empty context value")){
+                flag=1
+            }
+        }
+        @Assert(flag,1)
     }
 
     @TestCase
