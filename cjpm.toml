@@ -4,8 +4,8 @@
 [dependencies]
 
 [package]
-  cjc-version = "0.56.4"
-  compile-option = " --int-overflow=wrapping"
+  cjc-version = "0.58.3"
+  compile-option = "-O2 --int-overflow=wrapping"
   description = ""
   link-option = ""
   name = "memorycache"
