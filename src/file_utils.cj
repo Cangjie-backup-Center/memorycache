@@ -51,7 +51,7 @@ class FileUtils {
     }
 
     public func getFileSize(path: String): Int64 {
-        var file = File(path, OpenOption.Open(true, true))
+        var file = File(path, OpenMode.Read)
         var size = file.length
         file.close()
         return size
@@ -61,7 +61,7 @@ class FileUtils {
         if (posix.isDir(path)) {
             return Array<UInt8>()
         }
-        var file = File(path, OpenOption.Open(true, true))
+        var file = File(path, OpenMode.Read)
         var arr = readToEnd(file)
         file.close()
         return arr
@@ -78,15 +78,13 @@ class FileUtils {
     }
 
     public func writeFile(path: String, data: Array<UInt8>) {
-        var file = File(path, OpenOption.Open(true, true))
-        file.seek(SeekPosition.End(0))
+        var file = File(path, OpenMode.Append)
         file.write(data)
         file.close()
     }
 
     public func writeFile(path: String, data: String) {
-        var file = File(path, OpenOption.Open(true, true))
-        file.seek(SeekPosition.End(0))
+        var file = File(path, OpenMode.Append)
         file.write(data.toArray())
         file.close()
     }
