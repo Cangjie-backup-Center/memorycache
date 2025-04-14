@@ -6,8 +6,7 @@ package memorycache
 
 import std.fs.*
 import std.io.*
-import std.posix
-import std.fs
+import std.os.posix
 
 class FileUtils {
     public static let SEPARATOR: String = "/"
@@ -25,15 +24,15 @@ class FileUtils {
     }
 
     public func deleteFile(path: String) {
-        if (fs.exists(path)) {
-            fs.remove(path)
+        if (Directory.exists(path)) {
+            Directory.delete(path)
         } else {
             throw MemoryCacheException("File not found")
         }
     }
 
     public func exists(path: String): Bool {
-        return fs.exists(path)
+        return exists(path)
     }
 
     public func writeNewFile(path: String, data: String) {
@@ -51,7 +50,7 @@ class FileUtils {
     }
 
     public func getFileSize(path: String): Int64 {
-        var file = File(path, OpenMode.Read)
+        var file = File(path, OpenOption.Open(true, true))
         var size = file.length
         file.close()
         return size
@@ -61,8 +60,8 @@ class FileUtils {
         if (posix.isDir(path)) {
             return Array<UInt8>()
         }
-        var file = File(path, OpenMode.Read)
-        var arr = readToEnd(file)
+        var file = File(path, OpenOption.Open(true, true))
+        var arr = file.readToEnd()
         file.close()
         return arr
     }
@@ -78,13 +77,13 @@ class FileUtils {
     }
 
     public func writeFile(path: String, data: Array<UInt8>) {
-        var file = File(path, OpenMode.Append)
+        var file = File(path, OpenOption.Open(true, true))
         file.write(data)
         file.close()
     }
 
     public func writeFile(path: String, data: String) {
-        var file = File(path, OpenMode.Append)
+        var file = File(path, OpenOption.Open(true, true))
         file.write(data.toArray())
         file.close()
     }

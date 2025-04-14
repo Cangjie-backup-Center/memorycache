@@ -4,7 +4,7 @@
 [dependencies]
 
 [package]
-  cjc-version = "0.58.3"
+  cjc-version = "0.53.18"
   compile-option = "-O2 --int-overflow=wrapping"
   description = ""
   link-option = ""

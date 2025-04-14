@@ -5,7 +5,7 @@ import std.math.*
 import std.fs.*
 import memorycache.*
 import std.fs
-import std.io.readToEnd
+import std.io.*
 @Test
 public class TestLruDiskCache{
     @TestCase

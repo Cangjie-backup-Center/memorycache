@@ -24,11 +24,11 @@ public class CustomMap<K, V> where K <: Hashable & Equatable<K> {
     }
 
     protected func put(key: K, value: V) {
-        this.map.add(key, value)
+        this.map.put(key, value)
     }
 
     protected func putAll(elements: HashMap<K, V>) {
-        this.map.add(all: elements)
+        this.map.putAll(elements)
     }
 
     public func get(key: K): ?V {

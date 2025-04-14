@@ -25,7 +25,7 @@ public class MemoryCache <: Cache {
     }
 
     private func trackingRemove(key: String) {
-        var node = trackingQueue.firstNode
+        var node = trackingQueue.firstNode()
         while (true) {
             match (node) {
                 case Some(v) => if (v.value == key) {
@@ -51,7 +51,7 @@ public class MemoryCache <: Cache {
             match (val) {
                 case Some(v) =>
                     trackingRemove(key)
-                    trackingQueue.addLast(key)
+                    trackingQueue.prepend(key)
                 case None => ()
             }
             return val
@@ -62,15 +62,15 @@ public class MemoryCache <: Cache {
         synchronized(mtx) {
             match (cache.get(key)) {
                 case Some(V) =>
-                    cache.add(key, value)
+                    cache.put(key, value)
                     trackingRemove(key)
-                    trackingQueue.addLast(key)
+                    trackingQueue.prepend(key)
                 case None =>
                     if (cache.size == capacity) {
-                        cache.remove(trackingQueue.removeLast().getOrThrow())
+                        cache.remove(trackingQueue.popLast().getOrThrow())
                     }
-                    cache.add(key, value)
-                    trackingQueue.addLast(key)
+                    cache.put(key, value)
+                    trackingQueue.prepend(key)
             }
         }
     }
@@ -102,7 +102,7 @@ public class MemoryCache <: Cache {
         synchronized(mtx) {
             this.capacity = capacity
             while (cache.size > capacity) {
-                var key = trackingQueue.removeLast().getOrThrow()
+                var key = trackingQueue.popLast().getOrThrow()
                 cache.remove(key)
             }
         }

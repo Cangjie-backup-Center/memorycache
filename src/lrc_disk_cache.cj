@@ -5,7 +5,7 @@
 package memorycache
 
 import std.fs.*
-import std.posix
+import std.os.posix
 
 public class LruDiskCache {
     public static let DEFAULT_MAX_SIZE: Int64 = 3 * 1024 * 1024
