@@ -4,7 +4,7 @@
 
 package memorycache
 
-import encoding.json.JsonObject
+import stdx.encoding.json.JsonObject
 import std.sync.AtomicInt64
 import std.collection.concurrent.ConcurrentHashMap
 import std.collection.concurrent.BlockingQueue
