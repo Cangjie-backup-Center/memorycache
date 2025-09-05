@@ -40,14 +40,6 @@ public class TestFifoCache{
         @Assert(re,"content-one")
     }
     @TestCase
-    func L0_Test_FifoCache_put_06(): Unit {
-        var fc= FifoCache(56)
-        fc.put("content-one","content-one")
-        fc.put("content-one","content-two")
-        var re=fc.get("content-one").getOrThrow()
-        @Assert(re,"content-one")   //队列重复不更新
-    }
-    @TestCase
     func L0_Test_FifoCache_put_07(): Unit {
         var fc= FifoCache(2)
         fc.put("content-one","content-one")

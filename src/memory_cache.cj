@@ -4,14 +4,14 @@
 
 package memorycache
 
-import std.sync.ReentrantMutex
+import std.sync.Mutex
 import std.collection.HashMap
 import std.collection.LinkedList
 
 public class MemoryCache <: Cache {
     private var cache: HashMap<String, String>
     private var capacity: Int64
-    private var mtx: ReentrantMutex
+    private var mtx: Mutex
     private var trackingQueue: LinkedList<String>
 
     public init(capacity: Int64) {
@@ -20,7 +20,7 @@ public class MemoryCache <: Cache {
         }
         this.capacity = capacity
         this.cache = HashMap<String, String>()
-        this.mtx = ReentrantMutex()
+        this.mtx = Mutex()
         this.trackingQueue = LinkedList<String>()
     }
 
@@ -67,7 +67,7 @@ public class MemoryCache <: Cache {
                     trackingQueue.addLast(key)
                 case None =>
                     if (cache.size == capacity) {
-                        cache.remove(trackingQueue.removeLast().getOrThrow())
+                        cache.remove(trackingQueue.removeFirst().getOrThrow())
                     }
                     cache.add(key, value)
                     trackingQueue.addLast(key)
