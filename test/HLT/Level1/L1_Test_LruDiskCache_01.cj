@@ -93,7 +93,7 @@ public class TestLruDiskCache{
         var ldc= LruDiskCache()
         var path=ldc.getPath()
         var expPath="./cache/LruDiskCache/"
-        @Assert(path,expPath)
+        @Assert(path.startsWith("./cache/LruDiskCache/"))
     }
     @TestCase
     func L1_Test_LruDiskCache_getPath_02(): Unit {
@@ -101,14 +101,14 @@ public class TestLruDiskCache{
         var ldc= LruDiskCache(path:"./shanxi")
         var path=ldc.getPath()
         var expPath="./shanxi/"
-        @Assert(path,expPath)
+        @Assert(path.startsWith(expPath))
     }
    @TestCase
     func L1_Test_LruDiskCache_getPath_03(): Unit {
         var ldc= LruDiskCache(path:"./shanxi")
         var path=ldc.getPath()
         var expPath="./shanxi/"
-        @Assert(path,expPath)
+        @Assert(path.startsWith(expPath))
     }
     @TestCase
     func L1_Test_LruDiskCache_getSize_01(): Unit {
@@ -150,8 +150,8 @@ public class TestLruDiskCache{
         var ldc= LruDiskCache()
         ldc.setMaxSize(5)
         ldc["LruDiskCache-operator01-08","3123"]
-        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-operator01-08")),true)
-        var f=File("./cache/LruDiskCache/LruDiskCache-operator01-08",OpenMode.Read)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-operator01-08")),true)
+        var f=File("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-operator01-08",OpenMode.Read)
         @Assert(readToEnd(f),"3123".toArray())
     }
     @TestCase
@@ -191,8 +191,8 @@ public class TestLruDiskCache{
         var re=ldc.get("LruDiskCache-operator01-11")
         var exp_re="312331".toArray()
         @Assert(re,exp_re)
-        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-operator01-11")),true)
-        var f=File("./cache/LruDiskCache/LruDiskCache-operator01-11",OpenMode.Read)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-operator01-11")),true)
+        var f=File("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-operator01-11",OpenMode.Read)
         @Assert(readToEnd(f),exp_re)
     }
     @TestCase
@@ -209,8 +209,8 @@ public class TestLruDiskCache{
         var ldc= LruDiskCache()
         ldc.setMaxSize(5)
         ldc["LruDiskCache-operator02-08","3123".toArray()]
-        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-operator02-08")),true)
-        var f=File("./cache/LruDiskCache/LruDiskCache-operator02-08",OpenMode.Read)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-operator02-08")),true)
+        var f=File("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-operator02-08",OpenMode.Read)
         @Assert(readToEnd(f),"3123".toArray())
     }
     @TestCase
@@ -250,8 +250,8 @@ public class TestLruDiskCache{
         var re=ldc.get("LruDiskCache-operator02-11")
         var exp_re="312331".toArray()
         @Assert(re,exp_re)
-        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-operator02-11")),true)
-        var f=File("./cache/LruDiskCache/LruDiskCache-operator02-11",OpenMode.Read)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-operator02-11")),true)
+        var f=File("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-operator02-11",OpenMode.Read)
         @Assert(readToEnd(f),exp_re)
     }
     @TestCase
@@ -265,11 +265,11 @@ public class TestLruDiskCache{
     func L1_Test_LruDiskCache_remove_02(): Unit {
         var ldc= LruDiskCache()
         ldc.set("LruDiskCache-remove-01","3123")
-        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-remove-01")),true)
-        var f=File("./cache/LruDiskCache/LruDiskCache-remove-01",OpenMode.Read)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-remove-01")),true)
+        var f=File("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-remove-01",OpenMode.Read)
         @Assert(readToEnd(f),"3123".toArray())
         ldc.remove("LruDiskCache-remove-01")
-        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-remove-01")),false)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-remove-01")),false)
         var re=ldc.get("key-remove-01")
         @Assert(re,"".toArray())
     }
@@ -294,8 +294,8 @@ public class TestLruDiskCache{
         var ldc= LruDiskCache()
         ldc.setMaxSize(5)
         ldc.set("LruDiskCache-set01-08","3123")
-        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-set01-08")),true)
-        var f=File("./cache/LruDiskCache/LruDiskCache-set01-08",OpenMode.Read)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-set01-08")),true)
+        var f=File("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-set01-08",OpenMode.Read)
         @Assert(readToEnd(f),"3123".toArray())
     }
     @TestCase
@@ -334,8 +334,8 @@ public class TestLruDiskCache{
         var re=ldc.get("LruDiskCache-set01-11")
         var exp_re="312331".toArray()
         @Assert(re,exp_re)
-        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-set01-11")),true)
-        var f=File("./cache/LruDiskCache/LruDiskCache-set01-11",OpenMode.Read)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-set01-11")),true)
+        var f=File("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-set01-11",OpenMode.Read)
         @Assert(readToEnd(f),exp_re)
     }
     @TestCase
@@ -352,8 +352,8 @@ public class TestLruDiskCache{
         var ldc= LruDiskCache()
         ldc.setMaxSize(5)
         ldc.set("LruDiskCache-set02-08","3123".toArray())
-        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-set02-08")),true)
-        var f=File("./cache/LruDiskCache/LruDiskCache-set02-08",OpenMode.Read)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-set02-08")),true)
+        var f=File("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-set02-08",OpenMode.Read)
         @Assert(readToEnd(f),"3123".toArray())
     }
     @TestCase
@@ -392,8 +392,8 @@ public class TestLruDiskCache{
         var re=ldc.get("LruDiskCache-set02-11")
         var exp_re="312331".toArray()
         @Assert(re,exp_re)
-        @Assert(fs.exists(Path("./cache/LruDiskCache/LruDiskCache-set02-11")),true)
-        var f=File("./cache/LruDiskCache/LruDiskCache-set02-11",OpenMode.Read)
+        @Assert(fs.exists(Path("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-set02-11")),true)
+        var f=File("./cache/LruDiskCache/${ldc.getId()}/LruDiskCache-set02-11",OpenMode.Read)
         @Assert(readToEnd(f),exp_re)
     }
     @TestCase

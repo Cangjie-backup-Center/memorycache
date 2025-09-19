@@ -6,6 +6,7 @@ package memorycache
 
 import std.fs.*
 import std.posix
+import std.random.*
 
 public class LruDiskCache {
     public static let DEFAULT_MAX_SIZE: Int64 = 3 * 1024 * 1024
@@ -22,12 +23,19 @@ public class LruDiskCache {
 
     private var cacheMap: CustomMap<String, DiskCacheEntry> = CustomMap<String, DiskCacheEntry>()
 
+    private var id: UInt64 = 0
+
     public init(path!: String = DEFAULT_PATH + FileUtils.SEPARATOR + DEFAULT_NAME, maxSize!: Int64 = DEFAULT_MAX_SIZE) {
-        this.path = path
+        let random: Random = Random()
+        id = random.nextBits(60)
+        this.path = path + "/${id}"
         setMaxSize(maxSize)
         trimToSize()
-        var tempPath: String = path
+        var tempPath: String = path + "/${id}"
         var sInstance = FileUtils.getInstance()
+        while (sInstance.existFolder(path+"/${id}")) {
+            id = random.nextBits(60)
+        }
         try {
             if (!sInstance.existFolder(tempPath)) {
                 sInstance.createFolder(tempPath, recursive: true)
@@ -42,6 +50,10 @@ public class LruDiskCache {
 
     public func getPath(): String {
         return this.path
+    }
+
+    public func getId(): UInt64 {
+        return this.id
     }
 
     public func getCacheMap(): CustomMap<String, DiskCacheEntry> {
