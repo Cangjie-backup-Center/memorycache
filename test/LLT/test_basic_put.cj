@@ -20,7 +20,7 @@ public class MemorycacheBasicTest {
     public func testPath(): Unit {
         var cache = LruDiskCache();
         var defaultpath = cache.getPath()
-        @Assert(defaultpath,"./cache/LruDiskCache/")
+        @Assert(defaultpath.startsWith("./cache/LruDiskCache/"))
     }
 
     @TestCase
@@ -36,8 +36,7 @@ public class MemorycacheBasicTest {
         var val: Array<Byte> = [107, 101, 121]
         cache.set("key4", val)
         @Assert(cache.getSize(),3)
-        var res = cache.get("key")
-        println(res)
+        var res = cache.get("key4")
         @Assert(res,val)
     }
 
@@ -47,7 +46,7 @@ public class MemorycacheBasicTest {
         var val: Array<Byte> = [107, 101, 121]
         cache["key5", val]
         @Assert(cache.getSize(),3)
-        var res = cache.get("key")
+        var res = cache.get("key5")
         @Assert(res,val)
     }
 

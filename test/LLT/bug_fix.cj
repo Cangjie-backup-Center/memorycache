@@ -8,6 +8,17 @@ import memorycache.*
 @Test
 public class MemorycacheBasicTestfix {
     @TestCase
+    public func bug_fix_issue23(): Unit {
+        let ldc = LruDiskCache(maxSize: 10)
+        ldc.set("key1", "hello")
+        ldc.set("key2", "world")
+        let ldc2 = LruDiskCache(maxSize: 10)
+        ldc2.set("key1", "hello")
+        ldc2.set("key2", "world")
+        @Assert(ldc.get("key1").size + ldc.get("key2").size, 10)
+    }
+
+    @TestCase
     public func bug_fix_issue22(): Unit {
         var ldc= LruDiskCache()
         ldc.setMaxSize(3)
